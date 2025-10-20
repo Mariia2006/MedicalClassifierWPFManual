@@ -1,0 +1,92 @@
+﻿<Window x:Class="MedicalClassifierWPFManual.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MedicalClassifierWPFManual"
+        mc:Ignorable="d"
+        Title="Medical Classifier" Height="600" Width="700">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Ліва частина: ознаки -->
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="Введіть значення ознак:" FontWeight="Bold" Margin="0,0,0,5"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Рівень глюкози:" Width="120"/>
+                <TextBox x:Name="GlucoseTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Систолічний тиск:" Width="120"/>
+                <TextBox x:Name="SystolicBPTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Діастолічний тиск:" Width="120"/>
+                <TextBox x:Name="DiastolicBPTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="HbA1c:" Width="120"/>
+                <TextBox x:Name="HbA1cTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Холестерин:" Width="120"/>
+                <TextBox x:Name="CholesterolTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Креатинін:" Width="120"/>
+                <TextBox x:Name="CreatinineTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="BUN (Сечовина):" Width="120"/>
+                <TextBox x:Name="BUNTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Пульс:" Width="120"/>
+                <TextBox x:Name="HeartRateTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="ALT (АЛТ):" Width="120"/>
+                <TextBox x:Name="ALTTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Вага:" Width="120"/>
+                <TextBox x:Name="WeightTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Альбумін:" Width="120"/>
+                <TextBox x:Name="AlbuminTextBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Білірубін:" Width="120"/>
+                <TextBox x:Name="BilirubinTextBox" Width="200"/>
+            </StackPanel>
+
+            <TextBlock Text="Клас (для навчання):" Margin="0,10,0,0"/>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="HealthyRadio" Content="Здоровий" Margin="0,0,5,0"/>
+                <RadioButton x:Name="DiabetesRadio" Content="Діабет" Margin="0,0,5,0"/>
+                <RadioButton x:Name="CardioRadio" Content="Серцево-судинні" Margin="0,0,5,0"/>
+                <RadioButton x:Name="LiverRadio" Content="Печінка"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="Навчити" Width="100" Click="TrainButton_Click" Margin="0,0,5,0"/>
+                <Button Content="Перевірити" Width="100" Click="PredictButton_Click" Margin="0,0,5,0"/>
+                <Button Content="Очистити" Width="100" Click="ClearButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Права частина: вивід результату -->
+        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+            <TextBlock Text="Результат:" FontWeight="Bold"/>
+            <TextBox x:Name="OutputTextBox" Height="400" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+
+        <!-- Кнопка ? -->
+        <Button Content="?" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top" Click="InfoButton_Click" />
+    </Grid>
+</Window>
